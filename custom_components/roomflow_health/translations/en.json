@@ -1,0 +1,98 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "RoomFlow Health",
+        "description": "Set up RoomFlow Health. Rooms are added afterwards with “Add room”, alerts and thresholds are configured in the options."
+      }
+    },
+    "abort": {
+      "already_configured": "RoomFlow Health is already set up."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "score": {
+        "name": "Health score"
+      },
+      "status": {
+        "name": "Air quality",
+        "state": {
+          "ok": "Good",
+          "warning": "Warning",
+          "critical": "Critical",
+          "unknown": "Unknown"
+        }
+      }
+    },
+    "binary_sensor": {
+      "sensor_fault": {
+        "name": "Sensor problem"
+      }
+    },
+    "switch": {
+      "alerts": {
+        "name": "Alerts"
+      }
+    }
+  },
+  "services": {
+    "snooze": {
+      "name": "Snooze alerts",
+      "description": "Silences alerts for a while. Without an area all rooms are silenced.",
+      "fields": {
+        "minutes": {
+          "name": "Duration",
+          "description": "How long alerts stay silent."
+        },
+        "area_id": {
+          "name": "Room",
+          "description": "The area of the room; leave empty for all rooms."
+        }
+      }
+    },
+    "clear_snooze": {
+      "name": "Cancel snooze",
+      "description": "Ends a snooze early.",
+      "fields": {
+        "area_id": {
+          "name": "Room",
+          "description": "The area of the room; leave empty for the snooze of all rooms."
+        }
+      }
+    },
+    "acknowledge": {
+      "name": "Acknowledge alerts",
+      "description": "Stops reminders of the current alerts. A worse level or a new problem alerts again.",
+      "fields": {
+        "area_id": {
+          "name": "Room",
+          "description": "The area of the room; leave empty for all rooms."
+        }
+      }
+    },
+    "test_alert": {
+      "name": "Send test alert",
+      "description": "Sends a test message through the channels configured for a level.",
+      "fields": {
+        "level": {
+          "name": "Level",
+          "description": "Which alert rule to test."
+        },
+        "area_id": {
+          "name": "Room",
+          "description": "Room whose speakers are used; defaults to the first room."
+        }
+      }
+    }
+  },
+  "selector": {
+    "alert_level": {
+      "options": {
+        "warning": "Warning",
+        "critical": "Critical",
+        "sensor": "Sensor problem"
+      }
+    }
+  }
+}

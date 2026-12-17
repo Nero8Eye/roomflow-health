@@ -1,0 +1,46 @@
+snooze:
+  fields:
+    minutes:
+      required: true
+      default: 60
+      selector:
+        number:
+          min: 1
+          max: 1440
+          unit_of_measurement: min
+          mode: box
+    area_id:
+      required: false
+      selector:
+        area:
+
+clear_snooze:
+  fields:
+    area_id:
+      required: false
+      selector:
+        area:
+
+acknowledge:
+  fields:
+    area_id:
+      required: false
+      selector:
+        area:
+
+test_alert:
+  fields:
+    level:
+      required: true
+      default: critical
+      selector:
+        select:
+          translation_key: alert_level
+          options:
+            - warning
+            - critical
+            - sensor
+    area_id:
+      required: false
+      selector:
+        area:

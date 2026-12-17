@@ -1,0 +1,98 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "RoomFlow Health",
+        "description": "RoomFlow Health einrichten. Räume werden anschliessend mit «Raum hinzufügen» angelegt, Alarme und Grenzwerte stellst du in den Optionen ein."
+      }
+    },
+    "abort": {
+      "already_configured": "RoomFlow Health ist bereits eingerichtet."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "score": {
+        "name": "Gesundheits-Score"
+      },
+      "status": {
+        "name": "Luftqualität",
+        "state": {
+          "ok": "Gut",
+          "warning": "Warnung",
+          "critical": "Kritisch",
+          "unknown": "Unbekannt"
+        }
+      }
+    },
+    "binary_sensor": {
+      "sensor_fault": {
+        "name": "Sensorproblem"
+      }
+    },
+    "switch": {
+      "alerts": {
+        "name": "Alarme"
+      }
+    }
+  },
+  "services": {
+    "snooze": {
+      "name": "Alarme stummschalten",
+      "description": "Schaltet Alarme für eine Weile stumm. Ohne Bereich werden alle Räume stummgeschaltet.",
+      "fields": {
+        "minutes": {
+          "name": "Dauer",
+          "description": "Wie lange die Alarme stumm bleiben."
+        },
+        "area_id": {
+          "name": "Raum",
+          "description": "Der Bereich des Raums; leer lassen für alle Räume."
+        }
+      }
+    },
+    "clear_snooze": {
+      "name": "Stummschaltung aufheben",
+      "description": "Beendet eine Stummschaltung vorzeitig.",
+      "fields": {
+        "area_id": {
+          "name": "Raum",
+          "description": "Der Bereich des Raums; leer lassen für die Stummschaltung aller Räume."
+        }
+      }
+    },
+    "acknowledge": {
+      "name": "Alarme quittieren",
+      "description": "Beendet die Erinnerungen der aktuellen Alarme. Ein schlechterer Wert oder ein neues Problem meldet sich wieder.",
+      "fields": {
+        "area_id": {
+          "name": "Raum",
+          "description": "Der Bereich des Raums; leer lassen für alle Räume."
+        }
+      }
+    },
+    "test_alert": {
+      "name": "Testalarm senden",
+      "description": "Sendet eine Testmeldung über die Kanäle, die für eine Stufe eingestellt sind.",
+      "fields": {
+        "level": {
+          "name": "Stufe",
+          "description": "Welche Alarmregel getestet wird."
+        },
+        "area_id": {
+          "name": "Raum",
+          "description": "Raum, dessen Lautsprecher verwendet werden; Standard ist der erste Raum."
+        }
+      }
+    }
+  },
+  "selector": {
+    "alert_level": {
+      "options": {
+        "warning": "Warnung",
+        "critical": "Kritisch",
+        "sensor": "Sensorproblem"
+      }
+    }
+  }
+}
